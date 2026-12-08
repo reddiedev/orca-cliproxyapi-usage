@@ -1,0 +1,79 @@
+{
+  "manifestVersion": 2,
+  "id": "cliproxyapi-usage-bar",
+  "name": "CLIProxyAPI Usage Bar",
+  "version": "0.1.0",
+  "description": "Each CLIProxyAPI Claude account's 5-hour and weekly quota in Orca's status bar.",
+  "license": "MIT",
+  "repository": "https://github.com/reddiedev/orca-cliproxyapi-usage",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "connection",
+        "title": "CLIProxyAPI",
+        "icon": "gauge",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "cpa.summary",
+        "title": "CLIProxyAPI: Show quota"
+      },
+      {
+        "id": "cpa.refresh",
+        "title": "CLIProxyAPI: Refresh quota now"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "usage",
+        "text": "CPA",
+        "icon": "gauge",
+        "tooltip": "CLIProxyAPI quota",
+        "command": "cpa.summary"
+      }
+    ],
+    "settings": [
+      {
+        "key": "baseUrl",
+        "title": "CLIProxyAPI URL",
+        "description": "Base URL of the server, without /v1 or /v8/management. Plain http:// is accepted only for localhost.",
+        "type": "string",
+        "default": "http://127.0.0.1:8317"
+      },
+      {
+        "key": "pollSeconds",
+        "title": "Poll interval (seconds)",
+        "description": "How often quota is read. Each poll makes one request to Anthropic per account, through CLIProxyAPI.",
+        "type": "integer",
+        "default": 300,
+        "minimum": 60,
+        "maximum": 3600
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "secrets:own"
+    },
+    {
+      "kind": "settings:own"
+    }
+  ],
+  "author": {
+    "name": "reddiedev",
+    "url": "https://github.com/reddiedev"
+  },
+  "homepage": "https://github.com/reddiedev/orca-cliproxyapi-usage"
+}
