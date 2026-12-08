@@ -6,6 +6,13 @@ An [Orca](https://github.com/stablyai/orca) plugin that shows each [CLIProxyAPI]
 CPA alice 17% 5h · 37% wk | bob 25% 5h · 8% wk
 ```
 
+<p align="center">
+  <img src="docs/screenshots/panel-quota-dark.png" alt="Sidebar panel, dark theme: one card per account with 5-hour and weekly progress bars" width="300">
+  <img src="docs/screenshots/panel-quota-light.png" alt="Sidebar panel, light theme" width="300">
+</p>
+
+<sub>Mock data with test accounts. The last card shows what an account looks like when Anthropic rate-limits the quota request.</sub>
+
 - **Status bar:** one item with every account's percent used. Hover for each account's reset countdowns.
 - **Sidebar panel ("CLIProxyAPI"):** a card per account with 5h and weekly progress bars, reset times and a Refresh button. The management key is entered here.
 - It reads quota, not request counts. Nothing is drained from CLIProxyAPI's usage queue, so it can run next to other dashboards and works whether or not `usage-statistics-enabled` is on.
